@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<h3>Prediction History</h3>
+<table class="table table-bordered">
+  <thead><tr>
+    <th>ID</th><th>Customer</th><th>Probability</th><th>Prediction</th>
+    <th>Risk</th><th>Model</th><th>Snapshot</th>
+  </tr></thead>
+  <tbody>
+    {% for h in history %}
+    <tr>
+      <td>{{ h.id }}</td>
+      <td>{{ h.customer_code }}</td>
+      <td>{{ '%.2f'|format(h.churn_probability * 100) }}%</td>
+      <td>{{ h.prediction_label }}</td>
+      <td>{{ h.risk_level }}</td>
+      <td>{{ h.model_used }}</td>
+      <td>{{ h.snapshot_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No history available.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

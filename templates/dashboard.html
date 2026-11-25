@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row g-3">
+  <div class="col-md-3"><div class="card text-bg-primary"><div class="card-body">
+    <h6>Total Customers</h6><h2>{{ total_customers }}</h2>
+  </div></div></div>
+  <div class="col-md-3"><div class="card text-bg-secondary"><div class="card-body">
+    <h6>Total Predictions</h6><h2>{{ total_predictions }}</h2>
+  </div></div></div>
+  <div class="col-md-3"><div class="card text-bg-danger"><div class="card-body">
+    <h6>High Risk</h6><h2>{{ high_risk }}</h2>
+  </div></div></div>
+  <div class="col-md-3"><div class="card text-bg-success"><div class="card-body">
+    <h6>Churn Rate</h6><h2>{{ churn_rate }}%</h2>
+  </div></div></div>
+</div>
+
+<h5 class="mt-5">Recent Predictions</h5>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead><tr>
+      <th>Customer</th><th>Probability</th><th>Prediction</th><th>Risk</th><th>Date</th>
+    </tr></thead>
+    <tbody>
+      {% for r in recent %}
+      <tr>
+        <td>{{ r.customer_id }}</td>
+        <td>{{ '%.2f'|format(r.churn_probability * 100) }}%</td>
+        <td>{{ r.prediction_label }}</td>
+        <td>
+          <span class="badge
+            {% if r.risk_level == 'High Risk' %}bg-danger
+            {% elif r.risk_level == 'Medium Risk' %}bg-warning text-dark
+            {% else %}bg-success{% endif %}">
+            {{ r.risk_level }}
+          </span>
+        </td>
+        <td>{{ r.created_at }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center">No predictions recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

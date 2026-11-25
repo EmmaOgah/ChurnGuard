@@ -1,0 +1,209 @@
+:root {
+    --brand-dark: #0b132b;
+    --brand-darker: #060b1e;
+    --brand-accent: #ffb703;
+    --brand-muted: #94a3b8;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #ffffff;
+    color: #111827;
+    scroll-behavior: smooth;
+}
+
+.landing-nav {
+    background: rgba(11, 19, 43, 0.85);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease;
+}
+
+.landing-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.landing-nav .nav-link:hover {
+    color: var(--brand-accent) !important;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--brand-accent);
+    color: var(--brand-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.hero {
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(255, 183, 3, 0.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 110%, rgba(56, 189, 248, 0.15), transparent 60%),
+        linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-darker) 100%);
+    padding-top: 80px;
+    color: #fff;
+}
+
+.hero h1 {
+    letter-spacing: -0.02em;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.hero-card-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-card-header .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.dot.red { background: #ef4444; }
+.dot.amber { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.hero-card-body {
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.prediction-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+}
+
+.risk-pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.risk-pill.high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--brand-muted);
+    margin-bottom: 0.35rem;
+}
+
+.progress {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+}
+
+.retention-box {
+    background: rgba(255, 183, 3, 0.08);
+    border: 1px solid rgba(255, 183, 3, 0.25);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+.features-section {
+    background: #f9fafb;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
+}
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--brand-dark);
+    color: var(--brand-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.how-section {
+    background: #ffffff;
+}
+
+.step-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    color: var(--brand-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.roles-section {
+    background: #f9fafb;
+}
+
+.role-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.cta-section {
+    background:
+        radial-gradient(900px 400px at 50% 0%, rgba(255, 183, 3, 0.15), transparent 60%),
+        linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-darker) 100%);
+}
+
+footer {
+    background: var(--brand-darker);
+}

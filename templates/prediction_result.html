@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<h3>Prediction Result</h3>
+<div class="card">
+  <div class="card-body">
+    <p><strong>Customer ID:</strong> {{ customer.customer_id }}</p>
+    <p><strong>Churn Probability:</strong> {{ probability }}%</p>
+    <p><strong>Prediction:</strong> {{ label }}</p>
+    <p><strong>Risk Level:</strong> {{ risk }}</p>
+    <p><strong>Model Used:</strong> {{ model }}</p>
+    <p><strong>Suggested Retention Action:</strong> {{ action }}</p>
+    <a class="btn btn-secondary" href="{{ url_for('predict') }}">Run Another</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('prediction_history') }}">View History</a>
+  </div>
+</div>
+{% endblock %}

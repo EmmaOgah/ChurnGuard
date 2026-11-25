@@ -1,0 +1,21 @@
+body {
+    background-color: #f7f8fa;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.table {
+    background: #ffffff;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    font-size: 0.85rem;
+}

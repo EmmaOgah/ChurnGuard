@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Model Evaluation{% endblock %}
+{% block content %}
+<h3>Model Evaluation</h3>
+<div class="card mb-3"><div class="card-body">
+  <p><strong>Active Model:</strong> {{ info.active_model }}</p>
+  <p class="text-muted">{{ info.note }}</p>
+</div></div>
+<h5>Usage per Model</h5>
+<table class="table table-bordered">
+  <thead><tr><th>Model</th><th>Prediction Count</th></tr></thead>
+  <tbody>
+    {% for m in metrics %}
+    <tr><td>{{ m.model_used }}</td><td>{{ m.c }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

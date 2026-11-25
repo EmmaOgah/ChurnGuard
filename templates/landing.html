@@ -1,0 +1,277 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChurnGuard - Customer Churn Prediction System</title>
+    <meta name="description" content="Predict customer churn before it happens. Machine learning powered retention intelligence for growing businesses.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top landing-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('landing') }}">
+            <span class="brand-mark">CG</span> ChurnGuard
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="landingNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#roles">Roles</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-light btn-sm px-3" href="{{ url_for('login') }}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning btn-sm px-3 fw-semibold" href="{{ url_for('register') }}">Get Started</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6 text-white">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2">Machine Learning Powered</span>
+                <h1 class="display-4 fw-bold lh-sm mb-3">
+                    Stop Losing Customers.<br>
+                    Start Predicting Churn.
+                </h1>
+                <p class="lead mb-4 opacity-75">
+                    ChurnGuard analyses customer behavior, usage patterns, subscription
+                    details and payment history to tell you exactly which customers are
+                    about to leave, how likely they are to churn, and what to do about it.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg fw-semibold px-4">
+                        Create Free Account
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">
+                        Sign In
+                    </a>
+                                    <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg fw-semibold px-4">
+                        Create Free Account
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">
+                        Sign In
+                    </a>
+                </div>
+                </div>
+                <div class="mt-5 d-flex flex-wrap gap-4 text-white-50 small">
+                    <div><strong class="text-warning fs-5">4</strong> ML models compared</div>
+                    <div><strong class="text-warning fs-5">5</strong> user roles</div>
+                    <div><strong class="text-warning fs-5">RBAC</strong> enforced server-side</div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <span class="dot red"></span>
+                        <span class="dot amber"></span>
+                        <span class="dot green"></span>
+                        <span class="ms-2 small text-white-50">Prediction Preview</span>
+                    </div>
+                    <div class="hero-card-body">
+                        <div class="prediction-row">
+                            <div>
+                                <div class="small text-white-50">Customer</div>
+                                <div class="fw-semibold text-white">CUST-10234</div>
+                            </div>
+                            <span class="risk-pill high">High Risk</span>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-label">
+                                <span>Churn Probability</span>
+                                <span class="text-warning fw-bold">82.4%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" style="width: 82.4%"></div>
+                            </div>
+                        </div>
+                        <div class="retention-box">
+                            <div class="small text-warning fw-semibold mb-1">Suggested Action</div>
+                            <div class="small text-white-50">
+                                Contact customer immediately with a personalised retention offer
+                                and escalate to the retention team.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-5 features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Everything You Need to Retain Customers</h2>
+            <p class="text-muted">Built for administrators, data analysts, support officers and management.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">ML</div>
+                    <h5 class="fw-semibold">Churn Prediction</h5>
+                    <p class="text-muted small mb-0">
+                        Predict the likelihood of a customer leaving using trained
+                        Scikit-learn models and display results as a percentage.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">RK</div>
+                    <h5 class="fw-semibold">Risk Classification</h5>
+                    <p class="text-muted small mb-0">
+                        Automatically group customers into Low, Medium and High Risk
+                        tiers so retention teams focus on the right accounts.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">RB</div>
+                    <h5 class="fw-semibold">Role-Based Access</h5>
+                    <p class="text-muted small mb-0">
+                        Five permission levels — Super Admin, Admin, Data Analyst,
+                        Support Officer and Viewer — enforced on every route.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">RP</div>
+                    <h5 class="fw-semibold">Reports &amp; Analytics</h5>
+                    <p class="text-muted small mb-0">
+                        Generate downloadable churn reports, review prediction history
+                        and audit every administrative action.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="py-5 how-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How It Works</h2>
+            <p class="text-muted">From customer data to retention action in four steps.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">1</div>
+                    <h6 class="fw-semibold mt-3">Register Customers</h6>
+                    <p class="text-muted small mb-0">
+                        Capture demographics, subscription details, usage and billing data.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">2</div>
+                    <h6 class="fw-semibold mt-3">Run Prediction</h6>
+                    <p class="text-muted small mb-0">
+                        The trained ML model scores each customer in real time.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">3</div>
+                    <h6 class="fw-semibold mt-3">Review Risk Level</h6>
+                    <p class="text-muted small mb-0">
+                        See churn probability, risk tier and a suggested retention action.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">4</div>
+                    <h6 class="fw-semibold mt-3">Take Action</h6>
+                    <p class="text-muted small mb-0">
+                        Contact at-risk customers, log follow-ups and export reports.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="roles" class="py-5 roles-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Built for Every Team</h2>
+            <p class="text-muted">Each role sees only what it needs to see.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100">
+                    <h6 class="fw-bold text-warning">Super Administrator</h6>
+                    <p class="small text-muted mb-0">Full system access, user management, roles, audit logs and settings.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100">
+                    <h6 class="fw-bold text-warning">Administrator</h6>
+                    <p class="small text-muted mb-0">Manage customers, run predictions, view history, download reports.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100">
+                    <h6 class="fw-bold text-warning">Data Analyst</h6>
+                    <p class="small text-muted mb-0">Analytics dashboard, model evaluation and full reporting access.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100">
+                    <h6 class="fw-bold text-warning">Support Officer</h6>
+                    <p class="small text-muted mb-0">Assigned customers, follow-up logging and retention actions.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100">
+                    <h6 class="fw-bold text-warning">Viewer / Management</h6>
+                    <p class="small text-muted mb-0">Read-only access to dashboards, reports and summaries.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="role-card h-100 d-flex flex-column justify-content-center">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning fw-semibold">Create an Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5">
+    <div class="container text-center text-white">
+        <h2 class="fw-bold mb-3">Ready to Reduce Customer Churn?</h2>
+        <p class="lead mb-4 opacity-75">
+            Register a new account or sign in to start predicting churn in minutes.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg fw-semibold px-4">Get Started Free</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">Login</a>
+        </div>
+    </div>
+</section>
+
+<footer class="py-4 text-center text-white-50 small">
+    <div class="container">
+        ChurnGuard &mdash; Customer Churn Prediction System &copy; {{ current_year }}
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

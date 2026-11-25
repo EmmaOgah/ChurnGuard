@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Predict{% endblock %}
+{% block content %}
+<h3>Run Churn Prediction</h3>
+<form method="POST" class="row g-3">
+  <div class="col-md-6">
+    <label>Select Customer</label>
+    <select name="customer_pk" class="form-select" required>
+      <option value="">-- Select --</option>
+      {% for c in customers %}
+      <option value="{{ c.id }}">{{ c.customer_id }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary">Predict Churn</button>
+  </div>
+</form>
+{% endblock %}

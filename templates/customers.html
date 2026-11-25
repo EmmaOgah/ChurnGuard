@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Customers</h3>
+  {% if has_permission('customers_full') %}
+    <a href="{{ url_for('add_customer') }}" class="btn btn-primary">Add Customer</a>
+  {% endif %}
+</div>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr>
+    <th>Customer ID</th><th>Gender</th><th>Tenure</th>
+    <th>Contract</th><th>Monthly</th><th>Total</th><th>Actions</th>
+  </tr></thead>
+  <tbody>
+    {% for c in customers %}
+    <tr>
+      <td>{{ c.customer_id }}</td>
+      <td>{{ c.gender }}</td>
+      <td>{{ c.tenure }}</td>
+      <td>{{ c.contract }}</td>
+      <td>{{ '%.2f'|format(c.monthly_charges) }}</td>
+      <td>{{ '%.2f'|format(c.total_charges) }}</td>
+      <td>
+        {% if has_permission('customers_full') %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_customer', cid=c.id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete_customer', cid=c.id) }}" class="d-inline"
+              onsubmit="return confirm('Delete this customer?');">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No customers recorded yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Reports and Analytics</h3>
+  <a class="btn btn-outline-primary" href="{{ url_for('download_report') }}">Download CSV</a>
+</div>
+<table class="table table-striped">
+  <thead><tr>
+    <th>ID</th><th>Customer</th><th>Probability</th><th>Prediction</th>
+    <th>Risk</th><th>Retention Action</th><th>Model</th><th>Date</th>
+  </tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.customer_id }}</td>
+      <td>{{ '%.2f'|format(r.churn_probability * 100) }}%</td>
+      <td>{{ r.prediction_label }}</td>
+      <td>{{ r.risk_level }}</td>
+      <td>{{ r.retention_action }}</td>
+      <td>{{ r.model_used }}</td>
+      <td>{{ r.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="text-center">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

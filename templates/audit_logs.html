@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs{% endblock %}
+{% block content %}
+<h3>Audit Logs</h3>
+<table class="table table-striped">
+  <thead><tr>
+    <th>ID</th><th>User</th><th>Action</th><th>Details</th><th>IP</th><th>Time</th>
+  </tr></thead>
+  <tbody>
+    {% for l in logs %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.username or 'Anonymous' }}</td>
+      <td>{{ l.action }}</td>
+      <td>{{ l.details }}</td>
+      <td>{{ l.ip_address or '-' }}</td>
+      <td>{{ l.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center">No logs.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

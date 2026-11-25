@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Add Customer{% endblock %}
+{% block content %}
+<h3>Add Customer</h3>
+<form method="POST" class="row g-3" novalidate>
+  <div class="col-md-4"><label>Customer ID</label>
+    <input name="customer_id" class="form-control" required maxlength="50"></div>
+  <div class="col-md-4"><label>Gender</label>
+    <select name="gender" class="form-select" required>
+      <option>Male</option><option>Female</option></select></div>
+  <div class="col-md-4"><label>Senior Citizen</label>
+    <select name="senior_citizen" class="form-select">
+      <option value="0">No</option><option value="1">Yes</option></select></div>
+
+  <div class="col-md-4"><label>Partner</label>
+    <select name="partner" class="form-select"><option>No</option><option>Yes</option></select></div>
+  <div class="col-md-4"><label>Dependents</label>
+    <select name="dependents" class="form-select"><option>No</option><option>Yes</option></select></div>
+  <div class="col-md-4"><label>Tenure (months)</label>
+    <input name="tenure" type="number" min="0" max="100" class="form-control" required></div>
+
+  <div class="col-md-4"><label>Phone Service</label>
+    <select name="phone_service" class="form-select"><option>Yes</option><option>No</option></select></div>
+  <div class="col-md-4"><label>Multiple Lines</label>
+    <select name="multiple_lines" class="form-select">
+      <option>No</option><option>Yes</option><option>No phone service</option></select></div>
+  <div class="col-md-4"><label>Internet Service</label>
+    <select name="internet_service" class="form-select">
+      <option>DSL</option><option>Fiber optic</option><option>No</option></select></div>
+
+  <div class="col-md-4"><label>Online Security</label>
+    <select name="online_security" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="col-md-4"><label>Online Backup</label>
+    <select name="online_backup" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="col-md-4"><label>Device Protection</label>
+    <select name="device_protection" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+
+  <div class="col-md-4"><label>Tech Support</label>
+    <select name="tech_support" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="col-md-4"><label>Streaming TV</label>
+    <select name="streaming_tv" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="col-md-4"><label>Streaming Movies</label>
+    <select name="streaming_movies" class="form-select">
+      <option>No</option><option>Yes</option><option>No internet service</option></select></div>
+
+  <div class="col-md-4"><label>Contract</label>
+    <select name="contract" class="form-select">
+      <option>Month-to-month</option><option>One year</option><option>Two year</option></select></div>
+  <div class="col-md-4"><label>Paperless Billing</label>
+    <select name="paperless_billing" class="form-select"><option>No</option><option>Yes</option></select></div>
+  <div class="col-md-4"><label>Payment Method</label>
+    <select name="payment_method" class="form-select">
+      <option>Electronic check</option><option>Mailed check</option>
+      <option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></div>
+
+  <div class="col-md-4"><label>Monthly Charges</label>
+    <input name="monthly_charges" type="number" step="0.01" min="0" class="form-control" required></div>
+  <div class="col-md-4"><label>Total Charges</label>
+    <input name="total_charges" type="number" step="0.01" min="0" class="form-control" required></div>
+
+  <div class="col-12">
+    <button class="btn btn-primary">Save Customer</button>
+    <a class="btn btn-secondary" href="{{ url_for('customers') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
